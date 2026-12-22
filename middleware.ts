@@ -7,11 +7,14 @@ export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // 1. ALLOW LOGIN PAGE: If the user goes to /login, do not redirect them (otherwise a loop occurs)
-  if ( pathname.startsWith('/login') || 
-  pathname.startsWith('/photo') ||
-  pathname.startsWith('/access_granted') ||
-  pathname.startsWith('/access_denied') ||
-  pathname.startsWith('/create_profile')) {
+  if ( pathname.startsWith('/login') ||
+    pathname.startsWith('/register') ||
+    pathname.startsWith('/verify') ||
+    pathname.startsWith('/photo') ||
+    pathname.startsWith('/profile_photo') ||
+    pathname.startsWith('/access_granted') ||
+    pathname.startsWith('/access_denied') ||
+    pathname.startsWith('/create_profile')) {
     return NextResponse.next();
   }
 

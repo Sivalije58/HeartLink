@@ -53,7 +53,7 @@ export default function ProfilePhotoUpload({
       const formData = new FormData();
       formData.append("file", selectedFile);
 
-      const res = await fetch("/api/upload", {
+      const res = await fetch("/api/profile-photo", {
         method: "POST",
         body: formData,
       });
